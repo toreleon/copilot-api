@@ -65,4 +65,4 @@ export async function handleResponses(c: Context) {
 
 const isNonStreaming = (
   response: Awaited<ReturnType<typeof createResponses>>,
-): response is ResponsesApiResponse => !Object.hasOwn(response, Symbol.asyncIterator)
+): response is ResponsesApiResponse => Object.hasOwn(response, "id")
